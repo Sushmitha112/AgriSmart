@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="page-landing">
+    <main class="landing-page page-bg" style="background-image: url('{{ bg_image_url }}');">
+        <header class="topbar topbar-landing">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="AgriSmart home">
+                <span class="brand-mark">
+                    <span class="brand-leaf leaf-left"></span>
+                    <span class="brand-leaf leaf-right"></span>
+                </span>
+                <span class="brand-name">AGRISMART</span>
+            </a>
+
+            <a class="signin-btn" href="{{ url_for('login') }}">Sign In</a>
+        </header>
+
+        <section class="landing-copy">
+            <h1>Empowering Farmers with Smart Technology</h1>
+            <p>AgriSmart helps farmers boost productivity with smart tools, modern techniques, and easy access to agricultural solutions.</p>
+            <a class="request-btn" href="{{ url_for('signup') }}">Request Demo</a>
+        </section>
+    </main>
+</body>
+
+</html>

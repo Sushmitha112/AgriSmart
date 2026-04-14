@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farming Assistant | Professional Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #eef3e9 0%, #dfe9d7 100%);
+            background-image: url('{{ bg_image_url }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            
+        }
+
+        /* subtle background pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#c3dcb3 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .dashboard-container {
+            max-width: 580px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* professional card */
+        .pro-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(80, 150, 80, 0.18);
+        }
+
+        .pro-card:hover {
+            box-shadow: 0 30px 50px -15px rgba(30, 70, 20, 0.25);
+        }
+
+        /* header section */
+        .card-header {
+            background: linear-gradient(115deg, #1f5430 0%, #2d6e3f 100%);
+            padding: 1.6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-icon {
+            display: inline-flex;
+            background: rgba(255,255,240,0.18);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #e2f0da;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .card-header h1 {
+            color: white;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0;
+        }
+
+        .card-header h1 span {
+            font-size: 2rem;
+        }
+
+        .subhead {
+            color: #cbe8bc;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* form body */
+        .form-body {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        /* grid layout for inputs */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #427a32;
+            margin-left: 0.25rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            font-size: 1.1rem;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            border: 1.5px solid #e2ecd7;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            font-weight: 500;
+            background: #fefefb;
+            transition: all 0.2s ease;
+            outline: none;
+            color: #1b3522;
+        }
+
+        input:focus, select:focus {
+            border-color: #3ba85a;
+            box-shadow: 0 0 0 3px rgba(59, 168, 90, 0.15);
+            background: white;
+        }
+
+        input:hover, select:hover {
+            border-color: #9bc48b;
+        }
+
+        /* special for soil type (text) */
+        input[type="text"] {
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+        }
+
+        /* number input spinner remove */
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 0.3;
+        }
+
+        /* two columns for NPK? make it premium */
+        .triplet-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+        }
+
+        .half-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        /* button */
+        .predict-btn {
+            background: linear-gradient(105deg, #236b36, #155227);
+            border: none;
+            padding: 1rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1.2rem;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 14px rgba(33, 80, 35, 0.25);
+        }
+
+        .predict-btn:hover {
+            background: linear-gradient(105deg, #1c5a2c, #0f431f);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(30, 80, 25, 0.3);
+        }
+
+        .predict-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* results section */
+        .results-section {
+            background: #f6fcf2;
+            margin: 0 1.8rem 1.8rem 1.8rem;
+            border-radius: 1.5rem;
+            padding: 0.2rem 0 1rem 0;
+            border: 1px solid #d9ebcd;
+            animation: slideUp 0.35s ease;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #e2efd6;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-icon {
+            font-size: 1.7rem;
+            width: 44px;
+            text-align: center;
+        }
+
+        .result-content {
+            flex: 1;
+        }
+
+        .result-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #5d8a4a;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1f482a;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: #7e9f68;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .empty-state span {
+            font-size: 1.8rem;
+            opacity: 0.6;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* helper text */
+        .helper-text {
+            font-size: 0.7rem;
+            color: #8bb17a;
+            text-align: center;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        hr {
+            margin: 0.2rem 0;
+            border: none;
+            border-top: 1px solid #e2ecd5;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 1rem;
+            }
+            .form-body {
+                padding: 1.5rem;
+            }
+            .triplet-group, .half-group {
+                grid-template-columns: 1fr;
+                gap: 0.7rem;
+            }
+            .card-header h1 {
+                font-size: 1.5rem;
+            }
+            .results-section {
+                margin: 0 1rem 1.5rem 1rem;
+            }
+        }
+
+        /* custom placeholder style */
+        input::placeholder, select::placeholder {
+            color: #bfd9b0;
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        /* modern select styling */
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23427a32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="pro-card">
+        <div class="card-header">
+            <div class="badge-icon">✨ AI-Powered Agri Intelligence</div>
+            <h1>
+                <span>🌾</span> Smart Farming Assistant
+            </h1>
+            <div class="subhead">Precision agriculture · Real-time recommendations</div>
+        </div>
+
+        <div class="form-body">
+            <form action="/dashboard" method="post">
+                <div class="form-grid">
+                    <!-- NPK trio: professional layout -->
+                    <div class="triplet-group">
+                        <div class="input-group">
+                            <label>NITROGEN (N)</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🌱</span>
+                                <input type="number" step="any" name="N" placeholder="kg/ha" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>PHOSPHORUS (P)</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🌿</span>
+                                <input type="number" step="any" name="P" placeholder="kg/ha" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>POTASSIUM (K)</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🍂</span>
+                                <input type="number" step="any" name="K" placeholder="kg/ha" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- temperature + humidity (half group) -->
+                    <div class="half-group">
+                        <div class="input-group">
+                            <label>TEMPERATURE</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🌡️</span>
+                                <input type="number" step="any" name="temperature" placeholder="°C" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>HUMIDITY</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">💧</span>
+                                <input type="number" step="any" name="humidity" placeholder="%" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- pH + rainfall -->
+                    <div class="half-group">
+                        <div class="input-group">
+                            <label>pH LEVEL</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">⚗️</span>
+                                <input type="number" step="any" name="ph" placeholder="0 - 14" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>RAINFALL</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">☔</span>
+                                <input type="number" step="any" name="rainfall" placeholder="mm/year" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soil Type (full width, with icon) -->
+                    <div class="input-group">
+                        <label>SOIL TYPE</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🏞️</span>
+                            <input type="text" name="soil_type" placeholder="Clay / Sandy / Silt / Loamy" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <span>🔍</span> Predict Crop & Fertilizer
+                    </button>
+                </div>
+            </form>
+            <div class="helper-text">
+                <span>📊 NPK + Climate + Soil profile</span>
+                <span>⚡ Smart irrigation insights</span>
+            </div>
+        </div>
+
+        <!-- Results section (dynamic, exactly as original backend) -->
+    {% if analysis %}
+    <div class="results-section">
+        <div class="result-item">
+            <div class="result-icon">🌾</div>
+            <div class="result-content">
+                <div class="result-label">Recommended Crop</div>
+                <div class="result-value">{{ analysis.crop }}</div>
+            </div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-icon">🧪</div>
+            <div class="result-content">
+                <div class="result-label">Fertilizer Suggestion</div>
+                <div class="result-value">{{ analysis.fertilizer }}</div>
+            </div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-icon">💧</div>
+            <div class="result-content">
+                <div class="result-label">Irrigation Level</div>
+                <div class="result-value">{{ analysis.irrigation_level }}</div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="results-section">
+        <div class="empty-state">
+            <span>📋</span>
+            <span>Ready for analysis</span>
+            <small>Enter farm parameters to get AI recommendations</small>
+        </div>
+    </div>
+    {% endif %}
+    </div>
+</div>
+
+<!-- minimal script to enhance UX and keep all original behavior intact -->
+<script>
+    (function() {
+        // maintain professional feel and form submission loading state
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const btn = form.querySelector('.predict-btn');
+                if (btn && !btn.disabled) {
+                    btn.innerHTML = '<span>⏳</span> Analyzing fields...';
+                    btn.disabled = true;
+                }
+            });
+        }
+        // optional: provide placeholder tips for soil type
+        const soilField = document.querySelector('input[name="soil_type"]');
+        if (soilField && !soilField.value) {
+            soilField.setAttribute('placeholder', 'e.g., Clay, Sandy, Silt, Loamy');
+        }
+        // set numeric fields defaults for better ux
+        const numericInputs = document.querySelectorAll('input[type="number"]');
+        numericInputs.forEach(inp => {
+            inp.addEventListener('wheel', (e) => e.preventDefault());
+        });
+    })();
+</script>
+</body>
+</html>

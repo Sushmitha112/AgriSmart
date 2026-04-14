@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgriSmart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="page-landing auth-page-bg">
+    <main class="landing-page auth-page-shell page-bg" style="background-image: url('{{ bg_image_url }}');">
+        <header class="topbar topbar-landing">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">
+                    <span class="brand-leaf leaf-left"></span>
+                    <span class="brand-leaf leaf-right"></span>
+                </span>
+                <span class="brand-name">AGRISMART</span>
+            </a>
+            <a class="signin-btn" href="{{ url_for('signup') }}">Sign Up</a>
+        </header>
+
+        <section class="auth-wrap">
+            <div class="auth-card">
+                <p class="eyebrow">Welcome back</p>
+                <h1>Login</h1>
+                <p class="subtext">Sign in to open your smart farming dashboard.</p>
+
+                {% if error %}
+                <div class="message message-error">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" class="auth-form">
+                    <label>
+                        <span>Full name</span>
+                        <input type="text" name="full_name" placeholder="Enter your name">
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" name="password" placeholder="Enter your password" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary block">Login</button>
+                </form>
+
+                <p class="auth-link">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
